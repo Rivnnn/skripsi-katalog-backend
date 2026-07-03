@@ -3,6 +3,7 @@ package com.stmik.mardira.skripsi_katalog.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,5 +44,11 @@ public class RakController {
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<RakResponse>> update(@PathVariable Long id, @RequestBody RakRequest req) {
         return ResponseEntity.ok(ApiResponse.ok("Data Rak Berhasil Diperbarui", rakService.update(id, req)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+        rakService.delete(id);
+        return ResponseEntity.ok(ApiResponse.ok("Data Rak Berhasil Dihapus", null));
     }
 }

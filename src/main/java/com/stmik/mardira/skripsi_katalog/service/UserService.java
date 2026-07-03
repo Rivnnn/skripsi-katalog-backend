@@ -77,8 +77,22 @@ public class UserService {
                 .namaLengkap(u.getNamaLengkap())
                 .nidn(u.getNidn())
                 .role(u.getRole())
+                .isActive(u.getIsActive())
                 .createdAt(u.getCreatedAt())
                 .updatedAt(u.getUpdatedAt())
                 .build();
+    }
+
+    @Transactional
+    public UserResponse toggleActive(Long id) {
+        User user = findOrThrow(id);
+        user.setIsActive(!user.getIsActive());
+        return toResponse(userRepository.save(user));
+    }
+
+    private User findOrThrow(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "User tidak ditemukan"));
     }
 }

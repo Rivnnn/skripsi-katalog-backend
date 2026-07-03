@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.stmik.mardira.skripsi_katalog.dto.request.KurasiRequest;
 import com.stmik.mardira.skripsi_katalog.dto.response.ApiResponse;
 import com.stmik.mardira.skripsi_katalog.dto.response.SkripsiResponse;
-import com.stmik.mardira.skripsi_katalog.model.Skripsi;
 import com.stmik.mardira.skripsi_katalog.service.KurasiService;
 
 import lombok.RequiredArgsConstructor;

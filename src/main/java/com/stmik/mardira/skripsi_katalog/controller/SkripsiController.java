@@ -3,6 +3,7 @@ package com.stmik.mardira.skripsi_katalog.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,5 +49,11 @@ public class SkripsiController {
     @PutMapping("/{id}/ketersediaan")
     public ResponseEntity<ApiResponse<SkripsiResponse>> toggleKetersediaan(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok("Status Berhasil Diubah", skripsiService.toggleKetersediaan(id)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+        skripsiService.delete(id);
+        return ResponseEntity.ok(ApiResponse.ok("Data Skripsi Berhasil Dihapus", null));
     }
 }

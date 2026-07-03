@@ -39,4 +39,10 @@ public interface SkripsiRepository extends JpaRepository<Skripsi, Long> {
             @Param("bulanDari") int bulanDari,
             @Param("bulanSampai") int bulanSampai
     );
+
+    // Dipakai RakService.delete() — cegah hapus rak yang masih dipakai skripsi
+    boolean existsByRakId(Long rakId);
+
+    // Dipakai UserService.delete() — cegah hapus user yang masih tercatat sebagai pengkurasi
+    boolean existsByDikurasiOleh(Long userId);
 }
