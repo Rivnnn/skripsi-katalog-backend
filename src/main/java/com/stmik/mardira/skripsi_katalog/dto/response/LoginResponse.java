@@ -1,0 +1,13 @@
+package com.stmik.mardira.skripsi_katalog.dto.response;
+
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+public class LoginResponse {
+
+    private String token;
+    private String role;
+    private String namaLengkap;
+}
